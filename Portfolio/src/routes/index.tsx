@@ -27,7 +27,18 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = ["Home", "About", "Education", "Skills", "Projects", "Experience", "Certifications", "Learning", "Contact"];
+const NAV = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Education", id: "education" },
+  { label: "Skills", id: "skills" },
+  { label: "Coding", id: "coding-profiles" },
+  { label: "Projects", id: "projects" },
+  { label: "Experience", id: "experience" },
+  { label: "Certifications", id: "certifications" },
+  { label: "Learning", id: "learning" },
+  { label: "Contact", id: "contact" },
+];
 const EMAIL = "tharunkumar7822@gmail.com";
 const GITHUB = "https://github.com/TharunKumar7822";
 const LINKEDIN = "https://www.linkedin.com/in/tharun-kumar-1-92a185323/";
@@ -50,7 +61,7 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
-const SECTION_NUMBERS: Record<string, string> = { Education: "02", Skills: "03", "Featured Projects": "04", Leadership: "05", Certifications: "06", "Learning focus": "07", "Let's talk": "08" };
+const SECTION_NUMBERS: Record<string, string> = { Education: "02", Skills: "03", "Coding Profiles": "04", "Featured Projects": "05", Leadership: "06", Certifications: "07", "Learning focus": "08", "Let's talk": "09" };
 
 function SectionTitle({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   const number = typeof children === "string" ? SECTION_NUMBERS[children] : undefined;
@@ -122,6 +133,12 @@ const PROJECTS = [
   { n: "03", t: "Stock Management System", s: "Store Inventory Management", d: "A stock and product management application that helps stores manage products, monitor stock and organize inventory through a clean dashboard.", tags: ["Inventory", "Dashboard"], img: "/projects/stock-management.png" },
 ];
 
+const CODING_PROFILES = [
+  { id: "leetcode", name: "LeetCode", username: "PTK_19", url: "https://leetcode.com/u/PTK_19/", logo: "/platforms/leetcode.svg", initials: "LC", focus: "Algorithms & data structures", description: "Problem-solving practice and algorithm challenges." },
+  { id: "codechef", name: "CodeChef", username: "tk_19", url: "https://www.codechef.com/users/tk_19", logo: "/platforms/codechef.svg", initials: "CC", focus: "Competitive programming", description: "Competitive programming practice and contests." },
+  { id: "hackerrank", name: "HackerRank", username: "tharunkumar7822", url: "https://www.hackerrank.com/profile/tharunkumar7822", logo: "/platforms/hackerrank.svg", initials: "HR", focus: "Coding challenges", description: "Coding challenges and skill practice." },
+];
+
 const LEARNING_AREAS = [
   { t: "Machine Learning", d: "Learning core ML concepts and applying them through predictive and anomaly-detection projects.", icon: Brain, stack: ["python", "scikitlearn", "numpy"], tags: "Models / Project practice" },
   { t: "Data Engineering", d: "Exploring data cleaning, transformation, storage and the foundations of reliable data pipelines.", icon: Database, stack: ["python", "pandas", "mysql"], tags: "Data workflows / Pipelines" },
@@ -168,13 +185,13 @@ function Index() {
         <nav className="mx-auto max-w-6xl flex items-center justify-between px-6 h-16">
           <a href="#home" className="inline-flex items-center" aria-label="Pappu Tharun Kumar home"><img src="/ptk-logo.svg" alt="" className="h-10 w-auto" /></a>
           <ul className="hidden lg:flex gap-6 text-sm font-medium">
-            {NAV.map((n) => <li key={n}><a href={`#${n.toLowerCase()}`} className="text-muted-foreground hover:text-foreground transition-colors">{n}</a></li>)}
+            {NAV.map(({ label, id }) => <li key={id}><a href={`#${id}`} className="text-muted-foreground hover:text-foreground transition-colors">{label}</a></li>)}
           </ul>
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
         </nav>
         {open && (
           <ul className="lg:hidden px-6 pb-4 grid gap-3 animate-fade-up">
-            {NAV.map((n) => <li key={n}><a onClick={() => setOpen(false)} href={`#${n.toLowerCase()}`} className="font-medium">{n}</a></li>)}
+            {NAV.map(({ label, id }) => <li key={id}><a onClick={() => setOpen(false)} href={`#${id}`} className="font-medium">{label}</a></li>)}
           </ul>
         )}
       </header>
@@ -274,6 +291,33 @@ function Index() {
             ))}
           </div>
           <div className="skill-foundations"><Code2 className="h-5 w-5 text-sky-deep" /><span className="font-semibold">Core foundations</span><p>Data Structures · DBMS · Operating Systems · OOP · Problem-Solving</p></div>
+        </Reveal>
+      </section>
+
+      {/* CODING PROFILES */}
+      <section id="coding-profiles" className="coding-profiles-section py-24 px-6">
+        <Reveal className="mx-auto max-w-6xl">
+          <SectionTitle>Coding Profiles</SectionTitle>
+          <div className="grid md:grid-cols-3 gap-5">
+            {CODING_PROFILES.map(({ id, name, username, url, logo, initials, focus, description }, index) => (
+              <article key={name} className={`coding-profile-card coding-profile-${id}`}>
+                <div className="coding-profile-art">
+                  <span className="coding-profile-index">CODING PROFILE <b>0{index + 1}</b></span>
+                  <span className="coding-profile-watermark" aria-hidden="true">{initials}</span>
+                  <span className="coding-profile-logo"><img src={logo} alt="" /></span>
+                </div>
+                <div className="coding-profile-content">
+                  <p className="coding-profile-focus">{focus}</p>
+                  <h3>{name}</h3>
+                  <p className="coding-profile-handle">@{username}</p>
+                  <p className="coding-profile-description">{description}</p>
+                  <a className="coding-profile-link" href={url} target="_blank" rel="noreferrer">
+                    <span>View profile</span><ArrowRight aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </Reveal>
       </section>
 
