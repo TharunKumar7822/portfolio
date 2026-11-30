@@ -128,9 +128,40 @@ const SKILLS = [
 ];
 
 const PROJECTS = [
-  { n: "01", t: "AegisBurn AI", s: "Predictive Screening & Anomaly Detection", d: "An interactive predictive screening dashboard combining Isolation Forest anomaly detection and Gradient Boosting to validate CSV measurement data and classify electronic component failure risks into Normal, Medium, and High.", tags: ["Python", "Machine Learning", "Isolation Forest", "Gradient Boosting", "Pandas", "NumPy"], img: "/projects/aegisburn-satellite.png" },
-  { n: "02", t: "WayTrust Travellers", s: "Budget-Friendly Trip Planner", d: "A travel-planning platform that helps users plan and organize trips within a minimum budget, with a travel-oriented interface and clear destination presentation.", tags: ["Travel", "Budget Planning"], img: "/projects/waytrust-travel.png" },
-  { n: "03", t: "Stock Management System", s: "Store Inventory Management", d: "A stock and product management application that helps stores manage products, monitor stock and organize inventory through a clean dashboard.", tags: ["Inventory", "Dashboard"], img: "/projects/stock-management.png" },
+  {
+    n: "01",
+    t: "AegisBurn AI",
+    s: "Predictive Screening & Anomaly Detection",
+    d: "An interactive predictive screening dashboard combining Isolation Forest anomaly detection and Gradient Boosting to validate CSV measurement data and classify electronic component failure risks into Normal, Medium, and High.",
+    tags: [
+      "Python",
+      "Machine Learning",
+      "Isolation Forest",
+      "Gradient Boosting",
+      "Pandas",
+      "NumPy",
+    ],
+    img: "/projects/aegisburn-satellite.png",
+    github: "https://github.com/TharunKumar7822/AegisBurn-Ai",
+  },
+  {
+    n: "02",
+    t: "WayTrust Travellers",
+    s: "Budget-Friendly Trip Planner",
+    d: "A travel-planning platform that helps users plan and organize trips within a minimum budget, with a travel-oriented interface and clear destination presentation.",
+    tags: ["Travel", "Budget Planning"],
+    img: "/projects/waytrust-travel.png",
+    github: "https://github.com/TharunKumar7822/Waytrust-Travels",
+  },
+  {
+    n: "03",
+    t: "Stock Management System",
+    s: "Store Inventory Management",
+    d: "A stock and product management application that helps stores manage products, monitor stock and organize inventory through a clean dashboard.",
+    tags: ["Inventory", "Dashboard"],
+    img: "/projects/stock-management.png",
+    github: "https://github.com/TharunKumar7822/stock-project",
+  },
 ];
 
 const CODING_PROFILES = [
@@ -339,7 +370,11 @@ function Index() {
                   <div className="mt-4 flex flex-wrap gap-2">
                     {p.tags.map((t) => <span key={t} className="project-tag px-2 py-1 text-xs">{t}</span>)}
                   </div>
-                  <Button asChild variant="outline" className="mt-6"><a href={GITHUB} target="_blank" rel="noreferrer"><Github className="h-4 w-4" /> GitHub profile <ArrowRight /></a></Button>
+                  <Button asChild variant="outline" className="mt-6">
+                    <a href={p.github} target="_blank" rel="noreferrer">
+                      <Github className="h-4 w-4" /> View on GitHub <ArrowRight />
+                    </a>
+                  </Button>
                 </div>
               </article>
             ))}
